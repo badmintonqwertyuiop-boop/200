@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🎮 全能工具箱｜魔方+100首音樂+B站｜14種功能 🎮</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:linear-gradient(135deg,#0a0a0a,#1a1a2e);color:#fff;font-family:-apple-system,sans-serif;padding:8px;padding-top:55px;}
+.top-bar{position:fixed;top:0;left:0;right:0;background:rgba(0,0,0,0.95);padding:6px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;z-index:100;}
+.top-btn{padding:4px 8px;font-size:0.55rem;border:none;border-radius:20px;background:#667eea;color:#fff;cursor:pointer;}
+.container{max-width:100%;margin:0 auto;}
+.mode-content{display:none;}
+.mode-content.active{display:block;}
+.card{background:rgba(255,255,255,0.08);border-radius:16px;padding:10px;margin-bottom:10px;}
+.card h3{font-size:0.85rem;margin-bottom:8px;border-left:3px solid #ffd700;padding-left:8px;}
+.btn{background:#667eea;border:none;padding:4px 8px;border-radius:20px;color:#fff;cursor:pointer;margin:2px;font-size:0.6rem;}
+.btn-gold{background:#ffd700;color:#1a1a2e;}
+.input{background:rgba(255,255,255,0.15);border:none;padding:4px 8px;border-radius:20px;color:#fff;margin:2px;font-size:0.6rem;width:100%;}
+.flex{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.result{margin-top:6px;padding:6px;background:rgba(0,0,0,0.3);border-radius:10px;font-size:0.65rem;}
+.game-canvas{background:#222;border-radius:12px;display:block;margin:0 auto;}
+.chat-area{height:200px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:12px;padding:8px;margin-bottom:8px;font-size:0.65rem;}
+.iframe-box{width:100%;height:450px;border:none;border-radius:12px;background:#fff;}
+.iframe-bili{width:100%;height:550px;border:none;border-radius:12px;background:#fff;}
+.rubik-cube{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0;}
+.face-group{text-align:center;}
+.face-label{font-size:10px;opacity:0.7;}
+.face-row{display:flex;gap:2px;margin-bottom:2px;}
+.sticker{width:35px;height:35px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;}
+.music-player{background:rgba(0,0,0,0.4);border-radius:16px;padding:12px;text-align:center;}
+.music-controls{display:flex;justify-content:center;gap:15px;margin:10px 0;}
+.music-btn{background:#667eea;border:none;width:45px;height:45px;border-radius:50%;font-size:1rem;cursor:pointer;}
+.playlist{max-height:200px;overflow-y:auto;margin-top:10px;text-align:left;}
+.playlist-item{padding:5px;border-bottom:1px solid rgba(255,255,255,0.1);cursor:pointer;font-size:0.6rem;}
+@media (max-width:600px){.top-btn{padding:3px 5px;font-size:0.5rem;}.sticker{width:28px;height:28px;font-size:11px;}.iframe-box{height:350px;}.iframe-bili{height:400px;}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<button class="top-btn" id="pingpongBtn">🏓乒乓</button>
+<button class="top-btn" id="reactionBtn">⚡反應</button>
+<button class="top-btn" id="tttBtn">❌⭕井字</button>
+<button class="top-btn" id="snakeBtn">🐍貪吃蛇</button>
+<button class="top-btn" id="whackBtn">🐭打地鼠</button>
+<button class="top-btn" id="rubikBtn">🧩魔方</button>
+<button class="top-btn" id="musicBtn">🎵音樂</button>
+<button class="top-btn" id="game4399Btn">🎮4399</button>
+<button class="top-btn" id="biliBtn">🎬B站</button>
+<button class="top-btn" id="wikiBtn">📖維基</button>
+<button class="top-btn" id="baiduBtn">🔍百度</button>
+<button class="top-btn" id="aiBtn">🤖AI</button>
+<button class="top-btn" id="transBtn">🌐翻譯</button>
+<button class="top-btn" id="foodBtn">🍔美食</button>
+</div>
+<div class="container">
+
+<!-- 乒乓球 -->
+<div class="mode-content" id="pingpongContent"><div class="card"><h3>🏓 乒乓球</h3><canvas id="pingpongCanvas" width="300" height="200" class="game-canvas"></canvas><div class="flex" style="justify-content:space-between"><span>左:<span id="leftScore">0</span></span><span>右:<span id="rightScore">0</span></span><button class="btn" id="pingpongReset">重來</button></div><div class="result">👉 左右手指分別拖曳板子</div></div></div>
+
+<!-- 反應速度 -->
+<div class="mode-content" id="reactionContent"><div class="card"><h3>⚡ 反應速度</h3><div id="reactionBox" style="width:100%;height:120px;background:#e74c3c;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;">點擊開始</div><div class="result" id="reactionResult"></div></div></div>
+
+<!-- 井字遊戲 -->
+<div class="mode-content" id="tttContent"><div class="card"><h3>❌⭕ 井字遊戲</h3><div id="ticTacToe" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:180px;margin:0 auto;"></div><div class="result" id="tttResult"></div><button class="btn" id="tttReset">重置</button></div></div>
+
+<!-- 貪吃蛇 -->
+<div class="mode-content" id="snakeContent"><div class="card"><h3>🐍 貪吃蛇</h3><canvas id="snakeCanvas" width="200" height="200" class="game-canvas"></canvas><div>得分:<span id="snakeScore">0</span></div><button class="btn" id="snakeResetBtn">重來</button><div class="result">⬆️⬇️⬅️➡️ 方向鍵控制</div></div></div>
+
+<!-- 打地鼠 -->
+<div class="mode-content" id="whackContent"><div class="card"><h3>🐭 打地鼠</h3><canvas id="whackCanvas" width="200" height="200" class="game-canvas"></canvas><div>得分:<span id="whackScore">0</span></div><button class="btn" id="whackResetBtn">重來</button></div></div>
+
+<!-- 魔方 -->
+<div class="mode-content" id="rubikContent"><div class="card"><h3>🧩 魔方模擬器</h3><div class="rubik-cube" id="cubeDisplay"></div><div class="flex"><button class="btn" id="scrambleBtn">🎲 隨機打亂</button><button class="btn" id="resetCubeBtn">🔄 重置</button></div><div class="timer" id="timerDisplay" style="font-size:1rem;font-family:monospace;text-align:center;margin:8px 0;">00:00.00</div><div class="flex"><button class="btn" id="startTimerBtn">▶開始</button><button class="btn" id="stopTimerBtn">⏸停止</button><button class="btn" id="resetTimerBtn">🔄歸零</button></div><div class="result" id="scrambleFormula"></div><div class="result">📖 核心公式：R U R' U'（上左下右）</div></div></div>
+
+<!-- 100首音樂播放器 -->
+<div class="mode-content" id="musicContent"><div class="card"><h3>🎵 100首音樂播放器</h3><div class="music-player"><div class="music-title" id="nowPlaying">未播放</div><audio id="audioPlayer" src=""></audio><div class="music-controls"><button class="music-btn" id="prevBtn">⏮</button><button class="music-btn" id="playPauseBtn">▶</button><button class="music-btn" id="nextBtn">⏭</button><button class="music-btn" id="shuffleBtn">🔀</button></div><div class="flex" style="justify-content:center;gap:10px;"><input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5" style="width:100px;"><span>音量</span><input type="range" id="progressBar" min="0" max="100" value="0" style="width:120px;"><span>進度</span></div><div class="flex" style="justify-content:center;"><span id="currentTime">0:00</span><span>/</span><span id="durationTime">0:00</span></div><div class="flex"><input type="text" id="searchSong" class="input" placeholder="搜尋歌曲"><button class="btn" id="searchBtn">🔍</button><button class="btn" id="resetSearchBtn">重置</button></div><div class="playlist" id="playlist"></div></div></div></div>
+
+<!-- 4399遊戲 -->
+<div class="mode-content" id="game4399Content"><div class="card"><h3>🎮 4399小遊戲</h3><div class="flex"><input class="input" id="gameKeyword" placeholder="輸入遊戲關鍵字" value="火柴人"><button class="btn" id="searchGameBtn">🔍搜尋</button></div><iframe id="gameIframe" class="iframe-box" src="https://www.4399.com/flash/204185.htm"></iframe></div></div>
+
+<!-- B站加大版 -->
+<div class="mode-content" id="biliContent"><div class="card"><h3>🎬 B站加大版</h3><div class="flex"><input class="input" id="biliKeyword" placeholder="輸入關鍵字" value="魔方教學"><button class="btn" id="searchBiliBtn">🔍搜尋</button><button class="btn" id="biliHomeBtn">🏠首頁</button></div><iframe id="biliIframe" class="iframe-bili" src="https://search.bilibili.com/all?keyword=%E9%AD%94%E6%96%B9%E6%95%99%E5%AD%A6"></iframe><div class="result">⚠️ 點擊影片可能跳轉（官方限制）</div></div></div>
+
+<!-- 維基百科 -->
+<div class="mode-content" id="wikiContent"><div class="card"><h3>📖 維基百科</h3><div class="flex"><input class="input" id="wikiKeyword" value="魔方"><button class="btn" id="wikiSearchBtn">🔍搜尋</button></div><iframe id="wikiIframe" class="iframe-box" src="https://zh.m.wikipedia.org/wiki/%E9%AD%94%E6%96%B9"></iframe></div></div>
+
+<!-- 百度 -->
+<div class="mode-content" id="baiduContent"><div class="card"><h3>🔍 百度搜尋</h3><div class="flex"><input class="input" id="baiduKeyword" value="魔方"><button class="btn" id="baiduSearchBtn">🔍搜尋</button></div><iframe id="baiduIframe" class="iframe-box" src="https://m.baidu.com/s?word=魔方"></iframe></div></div>
+
+<!-- AI助手 -->
+<div class="mode-content" id="aiContent"><div class="card"><h3>🤖 AI助手</h3><div id="chatMessages" class="chat-area"></div><div class="flex"><input class="input" id="chatInput"><button class="btn" id="sendChatBtn">發送</button></div></div></div>
+
+<!-- 翻譯 -->
+<div class="mode-content" id="transContent"><div class="card"><h3>🌐 翻譯</h3><div class="flex"><select id="transFrom"><option value="zh">中文</option><option value="en">英文</option></select><span>→</span><select id="transTo"><option value="en">英文</option><option value="zh">中文</option></select></div><textarea id="transInput" rows="2" class="input" placeholder="輸入文字..."></textarea><button class="btn btn-gold" id="transBtnGo">翻譯</button><div id="transResult" class="result"></div></div></div>
+
+<!-- 美食 -->
+<div class="mode-content" id="foodContent"><div class="card"><h3>🍔 美食推薦</h3><div class="flex"><button class="btn" id="foodRandomBtn">隨機</button><button class="btn" id="foodBreakfastBtn">早餐</button><button class="btn" id="foodLunchBtn">午餐</button><button class="btn" id="foodDinnerBtn">晚餐</button></div><div class="result" id="foodResult">點擊按鈕</div></div></div>
+
+</div>
+<script>
+// 模式切換
+const modes=['pingpong','reaction','ttt','snake','whack','rubik','music','game4399','bili','wiki','baidu','ai','trans','food'];
+modes.forEach(m=>{document.getElementById(`${m}Btn`).onclick=()=>{document.querySelectorAll('.mode-content').forEach(el=>el.classList.remove('active'));document.getElementById(`${m}Content`).classList.add('active');};});
+document.getElementById('pingpongContent').classList.add('active');
+
+// ========== 乒乓球 ==========
+(function(){let c=document.getElementById('pingpongCanvas');if(!c)return;let ctx=c.getContext('2d');let bx=150,by=100,bdx=2,bdy=2,lp=80,rp=80,ls=0,rs=0;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,300,200);ctx.fillStyle='#fff';ctx.fillRect(10,lp,10,40);ctx.fillRect(280,rp,10,40);ctx.fillStyle='#f00';ctx.fillRect(bx-5,by-5,10,10);ctx.fillStyle='#fff';ctx.fillText(ls,50,20);ctx.fillText(rs,250,20);}function move(){bx+=bdx;by+=bdy;if(by<0||by>190)bdy=-bdy;if(bx<20&&bx>10&&by>lp&&by<lp+40)bdx=-bdx;if(bx>280&&bx<290&&by>rp&&by<rp+40)bdx=-bdx;if(bx<0){rs++;bx=150;by=100;bdx=2;bdy=2;}if(bx>300){ls++;bx=150;by=100;bdx=-2;bdy=2;}document.getElementById('leftScore').innerHTML=ls;document.getElementById('rightScore').innerHTML=rs;draw();}let iv=setInterval(move,30);c.addEventListener('touchmove',e=>{e.preventDefault();let r=c.getBoundingClientRect();let y1=e.touches[0].clientY-r.top-20;let y2=e.touches[1]?e.touches[1].clientY-r.top-20:null;if(y1)lp=Math.min(160,Math.max(0,y1));if(y2)rp=Math.min(160,Math.max(0,y2));});document.getElementById('pingpongReset').onclick=()=>{ls=0;rs=0;bx=150;by=100;bdx=2;bdy=2;lp=80;rp=80;draw();};draw();})();
+
+// ========== 反應速度 ==========
+(function(){let w=false;let b=document.getElementById('reactionBox');b.onclick=()=>{if(!w){b.style.background='#2ed573';b.innerHTML='等待...';w=true;setTimeout(()=>{let s=Date.now();b.style.background='#ffd700';b.innerHTML='點擊！';b.onclick=()=>{let t=Date.now()-s;document.getElementById('reactionResult').innerHTML=`${t}ms`;b.style.background='#e74c3c';b.innerHTML='點擊開始';w=false;};},Math.random()*3000+1000);}};})();
+
+// ========== 井字遊戲 ==========
+(function(){let b=['','','','','','','','',''],t='X';function cw(){let l=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(let li of l)if(b[li[0]]&&b[li[0]]===b[li[1]]&&b[li[1]]===b[li[2]])return b[li[0]];return null;}function re(){let d=document.getElementById('ticTacToe');if(!d)return;d.innerHTML='';for(let i=0;i<9;i++){let btn=document.createElement('button');btn.className='btn';btn.textContent=b[i];btn.onclick=()=>{if(b[i]===''){b[i]=t;t=t==='X'?'O':'X';re();}};d.appendChild(btn);}let w=cw();if(w)document.getElementById('tttResult').innerHTML=`${w}贏！`;else if(b.every(c=>c!==''))document.getElementById('tttResult').innerHTML='平手';else document.getElementById('tttResult').innerHTML=`輪到${t}`;}document.getElementById('tttReset').onclick=()=>{b=['','','','','','','','',''];t='X';re();};re();})();
+
+// ========== 貪吃蛇 ==========
+(function(){let c=document.getElementById('snakeCanvas');if(!c)return;let ctx=c.getContext('2d');let s=[[10,10]],d=[1,0],f=[15,15],sc=0;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,200,200);ctx.fillStyle='#0f0';s.forEach(p=>ctx.fillRect(p[0]*10,p[1]*10,9,9));ctx.fillStyle='#f00';ctx.fillRect(f[0]*10,f[1]*10,9,9);document.getElementById('snakeScore').innerHTML=sc;}function move(){let h=[s[0][0]+d[0],s[0][1]+d[1]];if(h[0]===f[0]&&h[1]===f[1]){sc++;s.unshift(h);f=[Math.floor(Math.random()*20),Math.floor(Math.random()*20)];}else{s.unshift(h);s.pop();}draw();}setInterval(move,200);document.getElementById('snakeResetBtn').onclick=()=>{s=[[10,10]];d=[1,0];sc=0;draw();};window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&d[1]!==1)d=[0,-1];else if(e.key==='ArrowDown'&&d[1]!==-1)d=[0,1];else if(e.key==='ArrowLeft'&&d[0]!==1)d=[-1,0];else if(e.key==='ArrowRight'&&d[0]!==-1)d=[1,0];});draw();})();
+
+// ========== 打地鼠 ==========
+(function(){let c=document.getElementById('whackCanvas');if(!c)return;let ctx=c.getContext('2d');let sc=0,ac=-1;function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,200,200);for(let i=0;i<9;i++){ctx.fillStyle=i===ac?'#f00':'#666';ctx.fillRect((i%3)*66,Math.floor(i/3)*66,64,64);}}setInterval(()=>{ac=Math.floor(Math.random()*9);draw();},800);c.onclick=(e)=>{let r=c.getBoundingClientRect();let x=Math.floor((e.clientX-r.left)/66);let y=Math.floor((e.clientY-r.top)/66);let idx=y*3+x;if(idx===ac){sc++;document.getElementById('whackScore').innerHTML=sc;ac=-1;draw();}};c.ontouchstart=(e)=>{e.preventDefault();let r=c.getBoundingClientRect();let t=e.touches[0];let x=Math.floor((t.clientX-r.left)/66);let y=Math.floor((t.clientY-r.top)/66);let idx=y*3+x;if(idx===ac){sc++;document.getElementById('whackScore').innerHTML=sc;ac=-1;draw();}};document.getElementById('whackResetBtn').onclick=()=>{sc=0;document.getElementById('whackScore').innerHTML=0;};draw();})();
+
+// ========== 魔方 ==========
+const colorsEmoji = ['⬜','🟨','🟥','🟧','🟦','🟩'];
+const bgColors = ['#ffffff','#ffd700','#ff4757','#ffa502','#1e90ff','#2ed573'];
+let cubeState = {U:Array(9).fill(0),D:Array(9).fill(1),F:Array(9).fill(2),B:Array(9).fill(3),L:Array(9).fill(4),R:Array(9).fill(5)};
+function renderCube(){let c=document.getElementById('cubeDisplay');if(!c)return;c.innerHTML='';let o=['U','L','F','R','B','D'],lbl=['上','左','前','右','後','下'];for(let i=0;i<o.length;i++){let g=document.createElement('div');g.className='face-group';let lb=document.createElement('div');lb.className='face-label';lb.textContent=lbl[i];g.appendChild(lb);let s=cubeState[o[i]];for(let r=0;r<3;r++){let row=document.createElement('div');row.className='face-row';for(let c2=0;c2<3;c2++){let st=document.createElement('div');st.className='sticker';let idx=r*3+c2;st.style.backgroundColor=bgColors[s[idx]];st.textContent=colorsEmoji[s[idx]];row.appendChild(st);}g.appendChild(row);}c.appendChild(g);}}
+function rotateFace(f,cw){let s=cubeState[f],n=[...s];if(cw){n[0]=s[6];n[1]=s[3];n[2]=s[0];n[3]=s[7];n[4]=s[4];n[5]=s[1];n[6]=s[8];n[7]=s[5];n[8]=s[2];}else{n[0]=s[2];n[1]=s[5];n[2]=s[8];n[3]=s[1];n[4]=s[4];n[5]=s[7];n[6]=s[0];n[7]=s[3];n[8]=s[6];}cubeState[f]=n;}
+function rotateAdj(f,cw){if(f==='U'){let t=[...cubeState.F.slice(0,3)];if(cw){cubeState.F[0]=cubeState.R[0];cubeState.F[1]=cubeState.R[1];cubeState.F[2]=cubeState.R[2];cubeState.R[0]=cubeState.B[0];cubeState.R[1]=cubeState.B[1];cubeState.R[2]=cubeState.B[2];cubeState.B[0]=cubeState.L[0];cubeState.B[1]=cubeState.L[1];cubeState.B[2]=cubeState.L[2];cubeState.L[0]=t[0];cubeState.L[1]=t[1];cubeState.L[2]=t[2];}else{cubeState.F[0]=cubeState.L[0];cubeState.F[1]=cubeState.L[1];cubeState.F[2]=cubeState.L[2];cubeState.L[0]=cubeState.B[0];cubeState.L[1]=cubeState.B[1];cubeState.L[2]=cubeState.B[2];cubeState.B[0]=cubeState.R[0];cubeState.B[1]=cubeState.R[1];cubeState.B[2]=cubeState.R[2];cubeState.R[0]=t[0];cubeState.R[1]=t[1];cubeState.R[2]=t[2];}}
+else if(f==='D'){let t=[...cubeState.F.slice(6,9)];if(cw){cubeState.F[6]=cubeState.L[6];cubeState.F[7]=cubeState.L[7];cubeState.F[8]=cubeState.L[8];cubeState.L[6]=cubeState.B[6];cubeState.L[7]=cubeState.B[7];cubeState.L[8]=cubeState.B[8];cubeState.B[6]=cubeState.R[6];cubeState.B[7]=cubeState.R[7];cubeState.B[8]=cubeState.R[8];cubeState.R[6]=t[0];cubeState.R[7]=t[1];cubeState.R[8]=t[2];}else{cubeState.F[6]=cubeState.R[6];cubeState.F[7]=cubeState.R[7];cubeState.F[8]=cubeState.R[8];cubeState.R[6]=cubeState.B[6];cubeState.R[7]=cubeState.B[7];cubeState.R[8]=cubeState.B[8];cubeState.B[6]=cubeState.L[6];cubeState.B[7]=cubeState.L[7];cubeState.B[8]=cubeState.L[8];cubeState.L[6]=t[0];cubeState.L[7]=t[1];cubeState.L[8]=t[2];}}
+else if(f==='F'){let t=[...cubeState.U.slice(6,9)];if(cw){cubeState.U[6]=cubeState.L[8];cubeState.U[7]=cubeState.L[5];cubeState.U[8]=cubeState.L[2];cubeState.L[2]=cubeState.D[2];cubeState.L[5]=cubeState.D[1];cubeState.L[8]=cubeState.D[0];cubeState.D[0]=cubeState.R[0];cubeState.D[1]=cubeState.R[3];cubeState.D[2]=cubeState.R[6];cubeState.R[0]=t[0];cubeState.R[3]=t[1];cubeState.R[6]=t[2];}else{cubeState.U[6]=cubeState.R[0];cubeState.U[7]=cubeState.R[3];cubeState.U[8]=cubeState.R[6];cubeState.R[0]=cubeState.D[0];cubeState.R[3]=cubeState.D[1];cubeState.R[6]=cubeState.D[2];cubeState.D[0]=cubeState.L[8];cubeState.D[1]=cubeState.L[5];cubeState.D[2]=cubeState.L[2];cubeState.L[2]=t[2];cubeState.L[5]=t[1];cubeState.L[8]=t[0];}}
+else if(f==='B'){let t=[...cubeState.U.slice(0,3)];if(cw){cubeState.U[0]=cubeState.R[2];cubeState.U[1]=cubeState.R[5];cubeState.U[2]=cubeState.R[8];cubeState.R[2]=cubeState.D[8];cubeState.R[5]=cubeState.D[7];cubeState.R[8]=cubeState.D[6];cubeState.D[6]=cubeState.L[0];cubeState.D[7]=cubeState.L[3];cubeState.D[8]=cubeState.L[6];cubeState.L[0]=t[2];cubeState.L[3]=t[1];cubeState.L[6]=t[0];}else{cubeState.U[0]=cubeState.L[6];cubeState.U[1]=cubeState.L[3];cubeState.U[2]=cubeState.L[0];cubeState.L[0]=cubeState.D[6];cubeState.L[3]=cubeState.D[7];cubeState.L[6]=cubeState.D[8];cubeState.D[6]=cubeState.R[8];cubeState.D[7]=cubeState.R[5];cubeState.D[8]=cubeState.R[2];cubeState.R[2]=t[0];cubeState.R[5]=t[1];cubeState.R[8]=t[2];}}
+else if(f==='L'){let t=[cubeState.U[0],cubeState.U[3],cubeState.U[6]];if(cw){cubeState.U[0]=cubeState.B[8];cubeState.U[3]=cubeState.B[5];cubeState.U[6]=cubeState.B[2];cubeState.B[2]=cubeState.D[0];cubeState.B[5]=cubeState.D[3];cubeState.B[8]=cubeState.D[6];cubeState.D[0]=cubeState.F[0];cubeState.D[3]=cubeState.F[3];cubeState.D[6]=cubeState.F[6];cubeState.F[0]=t[0];cubeState.F[3]=t[1];cubeState.F[6]=t[2];}else{cubeState.U[0]=cubeState.F[0];cubeState.U[3]=cubeState.F[3];cubeState.U[6]=cubeState.F[6];cubeState.F[0]=cubeState.D[0];cubeState.F[3]=cubeState.D[3];cubeState.F[6]=cubeState.D[6];cubeState.D[0]=cubeState.B[2];cubeState.D[3]=cubeState.B[5];cubeState.D[6]=cubeState.B[8];cubeState.B[2]=t[2];cubeState.B[5]=t[1];cubeState.B[8]=t[0];}}
+else if(f==='R'){let t=[cubeState.U[2],cubeState.U[5],cubeState.U[8]];if(cw){cubeState.U[2]=cubeState.F[2];cubeState.U[5]=cubeState.F[5];cubeState.U[8]=cubeState.F[8];cubeState.F[2]=cubeState.D[2];cubeState.F[5]=cubeState.D[5];cubeState.F[8]=cubeState.D[8];cubeState.D[2]=cubeState.B[6];cubeState.D[5]=cubeState.B[3];cubeState.D[8]=cubeState.B[0];cubeState.B[0]=t[2];cubeState.B[3]=t[1];cubeState.B[6]=t[0];}else{cubeState.U[2]=cubeState.B[6];cubeState.U[5]=cubeState.B[3];cubeState.U[8]=cubeState.B[0];cubeState.B[0]=cubeState.D[8];cubeState.B[3]=cubeState.D[5];cubeState.B[6]=cubeState.D[2];cubeState.D[2]=cubeState.F[2];cubeState.D[5]=cubeState.F[5];cubeState.D[8]=cubeState.F[8];cubeState.F[2]=t[0];cubeState.F[5]=t[1];cubeState.F[8]=t[2];}}
+}
+function applyMove(m){let f=m[0],p=m.includes("'"),d=m.includes("2"),t=d?2:(p?3:1);for(let i=0;i<t;i++){if(f==='U'){rotateFace('U',true);rotateAdj('U',true);}else if(f==='D'){rotateFace('D',true);rotateAdj('D',true);}else if(f==='F'){rotateFace('F',true);rotateAdj('F',true);}else if(f==='B'){rotateFace('B',true);rotateAdj('B',true);}else if(f==='L'){rotateFace('L',true);rotateAdj('L',true);}else if(f==='R'){rotateFace('R',true);rotateAdj('R',true);}}renderCube();}
+function randomScramble(){let ms=['U',"U'",'U2','D',"D'",'D2','F',"F'",'F2','B',"B'",'B2','L',"L'",'L2','R',"R'",'R2'];let s=[];for(let i=0;i<20;i++){let m=ms[Math.floor(Math.random()*ms.length)];s.push(m);applyMove(m);}document.getElementById('scrambleFormula').innerHTML=s.join(' · ');}
+let timerInt=null,timerRun=false,elapsed=0;
+function fmt(ms){let s=Math.floor(ms/1000);let c=Math.floor((ms%1000)/10);return `${s}.${c.toString().padStart(2,'0')}`;}
+function updateTimer(){document.getElementById('timerDisplay').innerHTML=fmt(elapsed);}
+document.getElementById('startTimerBtn').onclick=()=>{if(timerRun)return;timerRun=true;let start=Date.now()-elapsed;timerInt=setInterval(()=>{elapsed=Date.now()-start;updateTimer();},10);};
+document.getElementById('stopTimerBtn').onclick=()=>{if(timerInt)clearInterval(timerInt);timerRun=false;};
+document.getElementById('resetTimerBtn').onclick=()=>{if(timerInt)clearInterval(timerInt);timerRun=false;elapsed=0;updateTimer();};
+document.getElementById('scrambleBtn').onclick=()=>{randomScramble();};
+document.getElementById('resetCubeBtn').onclick=()=>{cubeState={U:Array(9).fill(0),D:Array(9).fill(1),F:Array(9).fill(2),B:Array(9).fill(3),L:Array(9).fill(4),R:Array(9).fill(5)};renderCube();randomScramble();};
+renderCube();randomScramble();
+
+// ========== 100首音樂 ==========
+let songs=[];for(let i=1;i<=100;i++){songs.push({title:`音樂 ${i}`,url:`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${((i-1)%35)+1}.mp3`});}
+let currentSong=0,isShuffle=false,filteredSongs=[...songs];
+const audioElem=document.getElementById('audioPlayer');
+function loadSong(i){if(filteredSongs.length===0)return;currentSong=i%filteredSongs.length;let s=filteredSongs[currentSong];audioElem.src=s.url;document.getElementById('nowPlaying').innerHTML=s.title;audioElem.load();renderPlaylist();}
+function renderPlaylist(){let div=document.getElementById('playlist');div.innerHTML='';filteredSongs.forEach((s,i)=>{let item=document.createElement('div');item.className='playlist-item';if(i===currentSong)item.style.background='rgba(255,215,0,0.2)';item.innerHTML=`${i+1}. ${s.title}`;item.onclick=()=>{loadSong(i);audioElem.play();document.getElementById('playPauseBtn').innerHTML='⏸';};div.appendChild(item);});}
+document.getElementById('playPauseBtn').onclick=()=>{if(audioElem.paused){audioElem.play();document.getElementById('playPauseBtn').innerHTML='⏸';}else{audioElem.pause();document.getElementById('playPauseBtn').innerHTML='▶';}};
+document.getElementById('nextBtn').onclick=()=>{let next=isShuffle?Math.floor(Math.random()*filteredSongs.length):(currentSong+1)%filteredSongs.length;loadSong(next);audioElem.play();document.getElementById('playPauseBtn').innerHTML='⏸';};
+document.getElementById('prevBtn').onclick=()=>{let prev=isShuffle?Math.floor(Math.random()*filteredSongs.length):(currentSong-1+filteredSongs.length)%filteredSongs.length;loadSong(prev);audioElem.play();document.getElementById('playPauseBtn').innerHTML='⏸';};
+document.getElementById('shuffleBtn').onclick=()=>{isShuffle=!isShuffle;document.getElementById('shuffleBtn').style.background=isShuffle?'#ffd700':'#667eea';};
+document.getElementById('volumeSlider').oninput=()=>audioElem.volume=document.getElementById('volumeSlider').value;
+document.getElementById('progressBar').oninput=function(){if(audioElem.duration)audioElem.currentTime=(this.value/100)*audioElem.duration;};
+audioElem.ontimeupdate=()=>{if(audioElem.duration){let percent=(audioElem.currentTime/audioElem.duration)*100;document.getElementById('progressBar').value=percent;document.getElementById('currentTime').innerHTML=formatTime2(audioElem.currentTime);document.getElementById('durationTime').innerHTML=formatTime2(audioElem.duration);}};
+function formatTime2(t){let m=Math.floor(t/60),s=Math.floor(t%60);return `${m}:${s.toString().padStart(2,'0')}`;}
+audioElem.onended=()=>{document.getElementById('nextBtn').click();};
+document.getElementById('searchBtn').onclick=()=>{let kw=document.getElementById('searchSong').value.toLowerCase();filteredSongs=songs.filter(s=>s.title.toLowerCase().includes(kw));currentSong=0;renderPlaylist();if(filteredSongs.length)loadSong(0);};
+document.getElementById('resetSearchBtn').onclick=()=>{filteredSongs=[...songs];currentSong=0;renderPlaylist();loadSong(0);document.getElementById('searchSong').value='';};
+loadSong(0);audioElem.volume=0.5;
+
+// ========== 其他功能 ==========
+document.getElementById('searchGameBtn').onclick=()=>{let kw=document.getElementById('gameKeyword').value;if(kw)document.getElementById('gameIframe').src=`https://www.4399.com/flash/flashgame/${encodeURIComponent(kw)}.htm`;};
+document.getElementById('searchBiliBtn').onclick=()=>{let kw=document.getElementById('biliKeyword').value;if(kw)document.getElementById('biliIframe').src=`https://search.bilibili.com/all?keyword=${encodeURIComponent(kw)}`;};
+document.getElementById('biliHomeBtn').onclick=()=>{document.getElementById('biliIframe').src='https://m.bilibili.com/';};
+document.getElementById('wikiSearchBtn').onclick=()=>{let kw=document.getElementById('wikiKeyword').value;document.getElementById('wikiIframe').src=`https://zh.m.wikipedia.org/wiki/${encodeURIComponent(kw)}`;};
+document.getElementById('baiduSearchBtn').onclick=()=>{let kw=document.getElementById('baiduKeyword').value;document.getElementById('baiduIframe').src=`https://m.baidu.com/s?word=${encodeURIComponent(kw)}`;};
+let chatDiv=document.getElementById('chatMessages');
+function addMsg(s,t,u){let d=document.createElement('div');d.style.margin='4px 0';d.style.textAlign=u?'right':'left';d.style.color=u?'#ffd700':'#fff';d.innerHTML=`<strong>${s}:</strong> ${t}`;chatDiv.appendChild(d);chatDiv.scrollTop=chatDiv.scrollHeight;}
+function smartAI(q){let ql=q.toLowerCase();let m=q.match(/(\d+)\s*([\+\-\*\/x÷])\s*(\d+)/);if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),o=m[2];if(o==='+')return `${a}+${b}=${a+b}`;if(o==='-')return `${a}-${b}=${a-b}`;if(o==='*'||o==='x')return `${a}×${b}=${a*b}`;if(o==='/')return b!==0?`${a}÷${b}=${(a/b).toFixed(2)}`:'除數0';}
+if(ql.includes('魔方'))return '層先法：底十字→底角塊→中棱塊→頂十字→頂面位→頂角塊→頂棱塊。公式：R U R\' U\'';
+if(ql.includes('現在幾點'))return `現在時間：${new Date().toLocaleTimeString()}`;
+return `關於「${q}」，可問我數學、魔方、時間等！`;}
+document.getElementById('sendChatBtn').onclick=()=>{let inp=document.getElementById('chatInput');let q=inp.value.trim();if(q){addMsg('你',q,true);inp.value='';setTimeout(()=>{addMsg('AI',smartAI(q),false);},100);}};
+addMsg('AI','你好！可問數學、魔方教學、時間、笑話等',false);
+document.getElementById('transBtnGo').onclick=async()=>{let t=document.getElementById('transInput').value;let f=document.getElementById('transFrom').value;let to=document.getElementById('transTo').value;if(!t){document.getElementById('transResult').innerHTML='請輸入文字';return;}document.getElementById('transResult').innerHTML='翻譯中...';try{let url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=${f}|${to}`;let r=await fetch(url);let d=await r.json();document.getElementById('transResult').innerHTML=`📝 ${d.responseData.translatedText}`;}catch(e){document.getElementById('transResult').innerHTML='失敗';}};
+const fd={random:['漢堡','披薩','拉麵','排骨飯','水餃','壽司','炸雞','火鍋'],breakfast:['豆漿蛋餅','吐司','可頌','燕麥粥'],lunch:['便當','牛肉麵','咖哩飯','三明治'],dinner:['火鍋','牛排','義大利麵','日式定食']};
+document.getElementById('foodRandomBtn').onclick=()=>{let f=fd.random;document.getElementById('foodResult').innerHTML=f[Math.floor(Math.random()*f.length)];};
+document.getElementById('foodBreakfastBtn').onclick=()=>{let f=fd.breakfast;document.getElementById('foodResult').innerHTML=`🍳 ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodLunchBtn').onclick=()=>{let f=fd.lunch;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;};
+document.getElementById('foodDinnerBtn').onclick=()=>{let f=fd.dinner;document.getElementById('foodResult').innerHTML=`🍽️ ${f[Math.floor(Math.random()*f.length)]}`;};
+</script>
+</body>
+</html>
